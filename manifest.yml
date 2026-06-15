@@ -1,0 +1,27 @@
+modules:
+  jira:issueAction:
+    - key: clone-issue-action
+      resource: main
+      resolver:
+        function: resolver
+      title: Clone Issue
+
+  function:
+    - key: resolver
+      handler: index.handler
+
+resources:
+  - key: main
+    path: static/hello-world/build
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/aaa5e813-5cf2-4a9d-851c-bf5f0a77ebf2
